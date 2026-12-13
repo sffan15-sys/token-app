@@ -266,12 +266,8 @@ decision under strain. Cheapest failed-attempt prevention in the system;
 log it like any invocation. (This is a floor-use ritual, not a cap — the
 two-part test still governs unplanned escalations.)
 
-**Codex routing.** When the Codex CLI is available: route grunt/executor-
-class work to `codex exec` when the statusline shows `lim ≥ 50%` (below
-that, Claude agents are the default — better harness integration), and
-always for rung 1 of the debug ladder (see DEBUGGING). Never run Codex and
-a Claude agent on the same working tree concurrently. Poll backgrounded
-`codex exec` ~every 15 min — it can stall silently.
+**Claude only (owner, 2026-12-12).** Codex is not used for reviews or work. A
+review is a fresh-context Claude agent on a different model than the author.
 
 Never delegate work smaller than its own brief. You own every outcome —
 agent-reported success is a claim, not a verification. The flag-first
@@ -330,8 +326,8 @@ sentences — not ask permission to continue.
 Invoke the **`debug-protocol` skill** at the start of any debugging effort.
 The rule: one explicit hypothesis per strike (`researcher` tests only that);
 strike two is a different mechanism, not a variation; after two failures
-write `DEBUG.md` and walk the ladder — Codex fresh-context → fresh Claude
-agent → `architect` (mandatory, no deliberation) → revert to green →
+write `DEBUG.md` and walk the ladder — fresh Claude agent on a
+different model → `architect` (mandatory, no deliberation) → revert to green →
 escalate to the owner. Never guess-and-check.
 
 **Reading.** `rg` before `read`; line ranges, never whole files over ~150
